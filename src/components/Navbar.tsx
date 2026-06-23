@@ -38,7 +38,7 @@ export default function Navbar() {
       end: 99999,
       onUpdate: (self) => {
         // Toggle Glassmorphism (Stronger blur and opacity to prevent text overlap)
-        if (self.scrollY > 50) {
+        if (self.scroll() > 50) {
           navRef.current?.classList.add("backdrop-blur-lg", "bg-[#030303]/95");
           navRef.current?.classList.remove("bg-transparent");
         } else {
