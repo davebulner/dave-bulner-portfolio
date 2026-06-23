@@ -31,7 +31,7 @@ export default function MatrixRain() {
   const container = useRef<HTMLDivElement>(null);
 
   // Generate matrix rain elements once
-  const matrixItems = useRef([...Array(200)].map((_, i) => {
+  const matrixItems = useRef([...Array(120)].map((_, i) => {
     const isIcon = Math.random() > 0.5;
     const itemData = matrixItemsData[Math.floor(Math.random() * matrixItemsData.length)];
     const text = matrixSyntax[Math.floor(Math.random() * matrixSyntax.length)];
@@ -58,11 +58,11 @@ export default function MatrixRain() {
   }, { scope: container });
 
   return (
-    <div ref={container} className="fixed inset-0 z-0 overflow-hidden pointer-events-none opacity-100 mix-blend-screen">
-      {matrixItems.map((item) => (
+    <div ref={container} className="fixed inset-0 z-0 overflow-hidden pointer-events-none opacity-100 md:mix-blend-screen">
+      {matrixItems.map((item, idx) => (
         <div 
           key={item.id} 
-          className="matrix-item absolute top-0 font-mono text-base md:text-xl flex items-center justify-center opacity-0 drop-shadow-[0_0_8px_currentColor]"
+          className={`matrix-item absolute top-0 font-mono text-base md:text-xl items-center justify-center opacity-0 md:drop-shadow-[0_0_8px_currentColor] ${idx % 3 !== 0 ? 'hidden md:flex' : 'flex'}`}
           style={{ 
             left: `${item.left}%`, 
             willChange: 'transform',
